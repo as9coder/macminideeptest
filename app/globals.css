@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --brutal-white: #ffffff;
+  --brutal-off-white: #f0f0f0;
+  --brutal-black: #000000;
+  --brutal-gray: #222222;
+  --brutal-light-gray: #cccccc;
+  --brutal-accent: #0071e3;
+  --brutal-border: 3px solid #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--brutal-white);
+  color: var(--brutal-black);
+  overflow-x: hidden;
+}
+
+/* Brutalist typography */
+h1, h2, h3, h4 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+}
+
+.brutal-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.brutal-border {
+  border: var(--brutal-border);
+}
+
+.brutal-button {
+  display: inline-block;
+  padding: 18px 48px;
+  background: var(--brutal-black);
+  color: var(--brutal-white);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 3px solid var(--brutal-black);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.brutal-button:hover {
+  background: var(--brutal-white);
+  color: var(--brutal-black);
+}
+
+.brutal-button-outline {
+  background: transparent;
+  color: var(--brutal-black);
+}
+
+.brutal-button-outline:hover {
+  background: var(--brutal-black);
+  color: var(--brutal-white);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--brutal-gray);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.section-subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--brutal-gray);
+  max-width: 600px;
+}
+
+/* Brutalist grid lines */
+.brutal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* Scanline overlay for brutalist feel */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+@media (max-width: 768px) {
+  .brutal-container {
+    padding: 0 20px;
+  }
+  .brutal-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brutal-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brutal-black);
+  border-radius: 0;
+}
